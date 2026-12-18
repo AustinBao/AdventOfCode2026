@@ -8,7 +8,8 @@
 #include <time.h>
 
 int index_of_letter(char find) {
-    static char pattern[] = "roygbv"; 
+    // shoutout Robert for suggesting I make these static to save memory
+    static const char pattern[] = "roygbv"; 
     for(size_t i = 0; i < strlen(pattern); i++) {
         if(find == pattern[i])
             return i;
@@ -18,7 +19,7 @@ int index_of_letter(char find) {
 
 
 int calc_distance(int current, int next) {
-    static char dist[6][6] = {
+    static const char dist[6][6] = {
         {6, 1, 2, 3, 4, 5},
         {5, 6, 1, 2, 3, 4},
         {4, 5, 6, 1, 2, 3},
@@ -38,26 +39,26 @@ int main(void) {
         printf("Unable to open file.");
         return 1;
     }
-
     fseek(fp, 0, SEEK_END);
     int fsz = ftell(fp);
     fseek(fp, 0, SEEK_SET);
-    // printf("File size: %d\n", fsz);
 
     char path[fsz * sizeof(char)];
     fgets(path, fsz, fp);
     fclose(fp);
 
-    // char path[7];
-    // printf("Enter pattern: ");
-    // scanf("%s", path);
-    
     int total = 0;
     char current = 'r';
+    const char pattern[] = "roygbv"; 
     for (int i = 0; i < fsz; i++) {
+        // I could do this:
+        // int curr_i = index_of_letter(current);
+        // int next_i = index_of_letter(path[i]);
 
-        int curr_i = index_of_letter(current);
-        int next_i = index_of_letter(path[i]);
+        // OR use pointer arithmetic:
+        int curr_i = strchr(pattern, current) - pattern;
+        int next_i = strchr(pattern, path[i]) - pattern;
+
         // printf("Current letter: %c. And current indices: %d, %d\n", current, curr_i, next_i);
         current = path[i];
         total += calc_distance(curr_i, next_i);
