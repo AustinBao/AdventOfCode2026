@@ -71,3 +71,44 @@ int main(void) {
     
     return total;
 }
+
+
+// #include <stdio.h>
+// #include <stdlib.h>
+// #include <time.h>
+
+// // 0 = not a color; otherwise index + 1
+// static const unsigned char IDX[256] = {
+//     ['r'] = 1, ['o'] = 2, ['y'] = 3, ['g'] = 4, ['b'] = 5, ['v'] = 6
+// };
+
+// int main(void) {
+//     FILE *fp = fopen("day2_input.txt", "rb");
+//     if (!fp) { perror("day2_input.txt"); return 1; }
+//     fseek(fp, 0, SEEK_END);
+//     long n = ftell(fp);
+//     rewind(fp);
+
+//     unsigned char *buf = malloc(n);
+//     if (!buf || fread(buf, 1, n, fp) != (size_t)n) { fclose(fp); return 1; }
+//     fclose(fp);
+
+//     struct timespec t0, t1;
+//     clock_gettime(CLOCK_MONOTONIC, &t0);
+
+//     long total = 0;
+//     int cur = 0;                       // start at 'r'
+//     for (long i = 0; i < n; i++) {
+//         int nx = IDX[buf[i]];
+//         if (!nx) continue;             // skip '\n', '\r', etc.
+//         nx--;
+//         total += (nx - cur + 5) % 6 + 1;
+//         cur = nx;
+//     }
+
+//     clock_gettime(CLOCK_MONOTONIC, &t1);
+//     long long ns = (t1.tv_sec - t0.tv_sec) * 1000000000LL + (t1.tv_nsec - t0.tv_nsec);
+//     printf("Elapsed: %lld ns\n", ns);
+//     free(buf);
+//     return 0;
+// }
